@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+<title>Checkout</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<h1 style="text-align:center">Checkout 💳</h1>
+
+<form style="text-align:center;margin-top:40px;">
+
+<input type="text" placeholder="Full Name" required>
+<br><br>
+
+<input type="text" placeholder="Address" required>
+<br><br>
+
+<input type="tel" placeholder="Phone Number" required>
+<br><br>
+
+<select required>
+<option value="">Select Payment Method</option>
+<option>Cash on Delivery</option>
+<option>UPI</option>
+<option>Debit / Credit Card</option>
+</select>
+
+<br><br>
+
+<button type="submit">Place Order</button>
+
+</form>
+
+<script src="js/products.js"></script>
+
+<script>
+
+document.querySelector("form").addEventListener("submit", function(e){
+
+e.preventDefault();
+
+/* get cart */
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+/* check cart */
+
+if(cart.length === 0){
+
+alert("Your cart is empty 🛒");
+
+return;
+
+}
+
+/* get existing orders */
+
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+/* create new order */
+
+let newOrder = {
+id: Date.now(),
+items: cart,
+date: new Date().toLocaleString()
+};
+
+/* save order */
+
+orders.push(newOrder);
+
+localStorage.setItem("orders", JSON.stringify(orders));
+
+/* clear cart */
+
+localStorage.removeItem("cart");
+
+alert("🎉 Order Placed Successfully!");
+
+/* redirect */
+
+window.location.href = "orders.html";
+
+});
+
+</script>
+
+</body>
+</html>

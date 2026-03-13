@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+<title>Product Details</title>
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+
+/* Fullscreen Image Viewer */
+
+#imageViewer{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.9);
+justify-content:center;
+align-items:center;
+}
+
+#imageViewer img{
+max-width:90%;
+max-height:90%;
+}
+
+#imageViewer span{
+position:absolute;
+top:20px;
+right:40px;
+font-size:35px;
+color:white;
+cursor:pointer;
+}
+
+.related-products{
+display:flex;
+gap:20px;
+justify-content:center;
+flex-wrap:wrap;
+margin-top:40px;
+}
+
+.related-card{
+width:180px;
+border:1px solid #ddd;
+padding:10px;
+text-align:center;
+border-radius:8px;
+}
+
+.related-card img{
+width:100%;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1 style="text-align:center">Product Details</h1>
+
+<div id="productDetails"></div>
+
+<h2 style="text-align:center;margin-top:50px;">Related Products</h2>
+<div class="related-products" id="relatedProducts"></div>
+
+<!-- Fullscreen Image -->
+
+<div id="imageViewer">
+<span onclick="closeImage()">✖</span>
+<img id="fullImage">
+</div>
+
+<script src="js/products.js"></script>
+
+<script src="js/cart.js"></script>
+
+<script>
+
+const params = new URLSearchParams(window.location.search);
+const id = Number(params.get("id"));
+
+const product = products.find(p => p.id === id);
+
+if(!product){
+
+document.getElementById("productDetails").innerHTML = `
+
+<h2 style="text-align:center;color:red">
+❌ Product Out Of Stock
+</h2>
+
+<p style="text-align:center">
+This product is currently unavailable.
+</p>
+
+<a href="shop.html">
+<button>⬅ Back to Shop</button>
+</a>
+
+`;
+
+}else{
+
+document.getElementById("productDetails").innerHTML = `
+
+<div style="text-align:center">
+
+<img src="${product.image}" 
+style="width:300px;cursor:pointer"
+onclick="openImage('${product.image}')">
+
+<h2>${product.name}</h2>
+
+<p>Price: ₹${product.price}</p>
+
+<p>⭐⭐⭐⭐☆</p>
+
+<button onclick="addToCart(${product.id})">
+🛒 Add to Cart
+</button>
+
+<h3>Customer Reviews ⭐</h3>
+
+<textarea id="reviewText"
+placeholder="Write your review..."
+style="width:300px;height:80px;"></textarea>
+
+<br><br>
+
+<button onclick="addReview()">Submit Review</button>
+
+<ul id="reviews"></ul>
+
+</div>
+
+`;
+
+}
+
+/* REVIEW SYSTEM */
+
+function addReview(){
+
+let text = document.getElementById("reviewText").value;
+
+if(text.trim()==="") return;
+
+let li = document.createElement("li");
+li.innerText = text;
+
+document.getElementById("reviews").appendChild(li);
+
+document.getElementById("reviewText").value="";
+
+}
+
+/* FULL IMAGE VIEW */
+
+function openImage(src){
+
+document.getElementById("imageViewer").style.display="flex";
+document.getElementById("fullImage").src=src;
+
+}
+
+function closeImage(){
+
+document.getElementById("imageViewer").style.display="none";
+
+}
+
+/* RELATED PRODUCTS */
+
+const related = products.filter(p =>
+p.category === product.category && p.id !== product.id
+).slice(0,4);
+
+const relatedContainer =
+document.getElementById("relatedProducts");
+
+related.forEach(item=>{
+
+relatedContainer.innerHTML += `
+
+<div class="related-card">
+
+<a href="product.html?id=${item.id}">
+<img src="${item.image}">
+</a>
+
+<h4>${item.name}</h4>
+
+<p>₹${item.price}</p>
+
+</div>
+
+`;
+
+});
+
+</script>
+
+</body>
+</html>
+

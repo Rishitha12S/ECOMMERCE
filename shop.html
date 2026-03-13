@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Shop</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header class="navbar">
+
+<h2 class="logo">Tara's Fashion World</h2>
+
+<header class="navbar">
+
+<h2 class="logo">Tara's Fashion World</h2>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="shop.html?category=women">Women</a>
+<a href="shop.html?category=men">Men</a>
+<a href="shop.html?category=kids">Kids</a>
+<a href="shop.html?category=accessories">Accessories</a>
+<a href="cart.html">Cart 🛒</a>
+<a href="wishlist.html">Wishlist ❤️</a>
+<a href="orders.html">Orders 📦</a>
+</nav>
+
+</header>
+
+
+</header>
+
+<h1 style="text-align:center;margin-top:30px;">Shop Products</h1>
+
+<input 
+type="text" 
+id="searchBar" 
+placeholder="Search products..." 
+onkeyup="searchProducts()"
+style="display:block;margin:20px auto;padding:10px;width:250px;"
+>
+
+<div class="filters">
+
+<button onclick="showProducts('all')">All</button>
+<button onclick="showProducts('women')">Women</button>
+<button onclick="showProducts('men')">Men</button>
+<button onclick="showProducts('kids')">Kids</button>
+<button onclick="showProducts('accessories')">Accessories</button>
+
+</div>
+
+<div class="product-grid" id="productGrid"></div>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+
+<script>
+
+const container = document.getElementById("productGrid");
+
+let wishlist = [];
+
+/* SHOW PRODUCTS */
+
+function showProducts(category){
+
+container.innerHTML="";
+
+products
+.filter(product => category === "all" || product.category === category)
+.forEach(product => {
+
+container.innerHTML += `
+
+<div class="card">
+
+<a href="product.html?id=${product.id}">
+<img src="${product.image}">
+</a>
+
+<h3>${product.name}</h3>
+
+<p class="rating">⭐⭐⭐⭐☆</p>
+
+<p class="price">₹${product.price}</p>
+
+<button onclick="addToCart(${product.id})">
+🛒 Add to Cart
+</button>
+
+<button onclick="addToWishlist(${product.id})">
+❤️ Wishlist
+</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+/* SEARCH PRODUCTS */
+
+function searchProducts(){
+
+const searchValue =
+document.getElementById("searchBar").value.toLowerCase();
+
+container.innerHTML="";
+
+products
+.filter(product =>
+product.name.toLowerCase().includes(searchValue))
+.forEach(product => {
+
+container.innerHTML += `
+
+<div class="card">
+
+<img src="${product.image}">
+
+<h3>${product.name}</h3>
+
+<p class="rating">⭐⭐⭐⭐☆</p>
+
+<p class="price">₹${product.price}</p>
+
+<button onclick="addToCart(${product.id})">
+🛒 Add to Cart
+</button>
+
+<button onclick="addToWishlist(${product.id})">
+❤️ Wishlist
+</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+/* WISHLIST */
+function addToWishlist(id){
+
+let wishlist =
+JSON.parse(localStorage.getItem("wishlist")) || [];
+
+wishlist.push(id);
+
+localStorage.setItem("wishlist", JSON.stringify(wishlist));
+
+alert("Product added to wishlist ❤️");
+
+}
+
+/* CATEGORY FROM URL */
+
+const params = new URLSearchParams(window.location.search);
+const category = params.get("category") || "all";
+
+showProducts(category);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+<title>Your Orders</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<h1 style="text-align:center">My Orders 📦</h1>
+
+<div id="ordersContainer"></div>
+
+<script src="js/products.js"></script>
+
+<script>
+
+let orders =
+JSON.parse(localStorage.getItem("orders")) || [];
+
+let container =
+document.getElementById("ordersContainer");
+
+if(orders.length === 0){
+
+container.innerHTML = `
+<p style="text-align:center">
+No orders placed yet.
+</p>
+`;
+
+}
+
+orders.forEach(order=>{
+
+container.innerHTML += `
+<h3 style="text-align:center">
+Order Date: ${order.date}
+</h3>
+`;
+
+order.items.forEach(id=>{
+
+let product =
+products.find(p => p.id == id);
+
+if(product){
+
+container.innerHTML += `
+
+<div style="text-align:center;margin:20px">
+
+<img src="${product.image}" width="120">
+
+<h4>${product.name}</h4>
+
+<p>₹${product.price}</p>
+
+</div>
+
+`;
+
+}
+
+});
+
+});
+
+</script>
+
+</body>
+</html>

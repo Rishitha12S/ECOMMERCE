@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Wishlist</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<h1 style="text-align:center">Your Wishlist ❤️</h1>
+
+<div style="text-align:center;margin:20px;">
+<button onclick="clearWishlist()">🗑 Clear Wishlist</button>
+</div>
+
+<div id="wishlistItems" class="product-grid"></div>
+
+<!-- IMAGE VIEWER -->
+
+<div id="imageViewer" style="
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.9);
+justify-content:center;
+align-items:center;">
+
+<span onclick="closeImage()" 
+style="
+position:absolute;
+top:20px;
+right:40px;
+font-size:35px;
+color:white;
+cursor:pointer;">✖</span>
+
+<img id="fullImage" style="max-width:90%;max-height:90%;">
+
+</div>
+<script src="js/products.js"></script>
+
+<script>
+
+let wishlist =
+JSON.parse(localStorage.getItem("wishlist")) || [];
+
+let container =
+document.getElementById("wishlistItems");
+
+if(wishlist.length === 0){
+
+container.innerHTML =
+"<p style='text-align:center'>No items in wishlist ❤️</p>";
+
+}
+
+wishlist.forEach((id,index)=>{
+
+let product =
+products.find(p => p.id == id);
+
+if(product){
+
+container.innerHTML += `
+
+<div class="card">
+
+<img src="${product.image}" 
+style="cursor:pointer"
+onclick="openImage('${product.image}')">
+
+<h3>${product.name}</h3>
+
+<p class="price">₹${product.price}</p>
+
+<button onclick="removeItem(${index})">
+❌ Remove
+</button>
+
+</div>
+
+`;
+
+}
+
+});
+
+function removeItem(index){
+
+wishlist.splice(index,1);
+
+localStorage.setItem("wishlist",
+JSON.stringify(wishlist));
+
+location.reload();
+
+}
+
+function clearWishlist(){
+
+localStorage.removeItem("wishlist");
+
+location.reload();
+
+}
+
+/* IMAGE VIEWER FUNCTIONS */
+
+function openImage(src){
+
+let viewer = document.getElementById("imageViewer");
+
+viewer.style.display = "flex";
+
+document.getElementById("fullImage").src = src;
+
+}
+
+function closeImage(){
+
+document.getElementById("imageViewer").style.display="none";
+
+}
+
+</script>
+
+</body>
+</html>

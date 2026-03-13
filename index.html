@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Tara's Fashion World</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<script>
+
+let images = [
+"img2.jpg",
+"img3.jpg",
+"img4.jpg"  
+];
+
+let i = 0;
+
+function slide(){
+
+i++;
+
+if(i >= images.length){
+i = 0;
+}
+
+document.getElementById("slider").src = images[i];
+
+}
+
+setInterval(slide,600000);
+
+</script>
+
+<body>
+
+<header class="navbar">
+
+<h2 class="logo">Tara's Fashion World</h2>
+
+<nav>
+<nav>
+<a href="index.html">Home</a>
+<a href="shop.html?category=women">Women</a>
+<a href="shop.html?category=men">Men</a>
+<a href="shop.html?category=kids">Kids</a>
+<a href="shop.html?category=accessories">Accessories</a>
+<a href="cart.html">Cart 🛒</a>
+<a href="wishlist.html">Wishlist ❤️</a>
+</nav>
+<div class="banner">
+
+<img id="slider" src="images/banner.jpg">
+
+</div>
+
+</header>
+
+<section class="hero">
+
+<h1>Trendy Fashion Collection</h1>
+<p>Discover stylish clothes and accessories</p>
+
+<a href="shop.html" class="shop-btn">Shop Now</a>
+
+</section>
+
+</body>
+</html>
